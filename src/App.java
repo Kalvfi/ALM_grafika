@@ -22,7 +22,7 @@ public class App {
     private Rasterizer rasterizer;
     private MouseAdapter mouseAdapter;
     private KeyAdapter keyAdapter;
-    private Point pPomocny;
+    private Point pHelp1;
     private LineCanvas lineCanvas;
     private CanvasRasterizer canvasRasterizer;
     private boolean dottedMode = false;
@@ -90,15 +90,13 @@ public class App {
     private void createAdapters() {
         mouseAdapter = new MouseAdapter() {
             @Override
-            public void mousePressed(MouseEvent e) {
-                pPomocny = new Point(e.getX(), e.getY());
-            }
+            public void mousePressed(MouseEvent e) { pHelp1 = new Point(e.getX(), e.getY()); }
 
             @Override
             public void mouseReleased(MouseEvent e) {
-                Point pPomocny2 = new Point(e.getX(), e.getY());
+                Point pHelp2 = new Point(e.getX(), e.getY());
 
-                Line line = new Line(pPomocny, pPomocny2, Color.GREEN);
+                Line line = new Line(pHelp1, pHelp2, Color.GREEN);
 
                 raster.clear();
 
@@ -110,9 +108,9 @@ public class App {
 
             @Override
             public void mouseDragged(MouseEvent e) {
-                Point pPomocny2 = new Point(e.getX(), e.getY());
+                Point pHelp2 = new Point(e.getX(), e.getY());
 
-                Line line = new Line(pPomocny, pPomocny2, Color.GREEN);
+                Line line = new Line(pHelp1, pHelp2, Color.GREEN);
 
                 raster.clear();
 

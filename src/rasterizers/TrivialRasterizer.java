@@ -22,31 +22,47 @@ public class TrivialRasterizer implements Rasterizer {
 
     @Override
     public void rasterize(Line line) {
-        double k = (line.getP2().getY() - line.getP1().getY())
-                / (double) (line.getP2().getX() - line.getP1().getX());
+        int x1 = line.getP1().getX();
+        int y1 = line.getP1().getY();
+        int x2 = line.getP2().getX();
+        int y2 = line.getP2().getY();
 
+        if (x1 == x2) {
+            int min = Math.min(y1, y2);
+            int max = Math.max(y1, y2);
+
+            for (int y = min; y <= max; y++) {
+                drawPixelSafe(x1, y);
+            }
+            return;
+        }
+
+        double k = (y2 - y1) / (double) (x2 - x1);
         double q = line.getP1().getY() - k * line.getP1().getX();
 
-        // TODO vyřešit hranice okna
-        // TODO vyřešit svislou úsečku
+        if (Math.abs(k) <= 1) {
+            int startX = Math.min(x1, x2);
+            int endX = Math.max(x1, x2);
 
-        if (k < 1) {
-            // TODO prohodit body pokud je potřeba
-
-            for (int x = line.getP1().getX(); x <= line.getP2().getX() ; x++) {
+            for (int x = startX; x <= endX; x++) {
                 int y = (int) Math.round(k * x + q);
-
-                raster.setPixel(x, y, defaultColor.getRGB());
+                drawPixelSafe(x, y);
             }
-        } else {
-            // TODO prohodit body pokud je potřeba
+        }
+        else {
+            int startY = Math.min(y1, y2);
+            int endY = Math.max(y1, y2);
 
-            for (int y = line.getP1().getY(); y <= line.getP2().getY() ; y++) {
+            for (int y = startY; y <= endY; y++) {
                 int x = (int) Math.round((y - q) / k);
-
-                raster.setPixel(x, y, defaultColor.getRGB());
+                drawPixelSafe(x, y);
             }
         }
     }
 
+    private void drawPixelSafe(int x, int y) {
+        if (x >= 0 && x < raster.getWidth() && y >= 0 && y < raster.getHeight()) {
+            raster.setPixel(x, y, defaultColor.getRGB());
+        }
+    }
 }
