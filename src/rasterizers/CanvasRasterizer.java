@@ -5,8 +5,8 @@ import models.LineCanvas;
 
 public class CanvasRasterizer {
 
-    private Rasterizer lineRasterizer;
-    private Rasterizer dottedLineRasterizer;
+    private final Rasterizer lineRasterizer;
+    private final Rasterizer dottedLineRasterizer;
 
     public CanvasRasterizer(Rasterizer lineRasterizer, Rasterizer dottedLineRasterizer) {
         this.lineRasterizer = lineRasterizer;
@@ -15,7 +15,12 @@ public class CanvasRasterizer {
 
     public void rasterize(LineCanvas lineCanvas) {
         for (Line line : lineCanvas.getLines()) {
-            lineRasterizer.rasterize(line);
+            if(line.isDotted()){
+                dottedLineRasterizer.rasterize(line);
+            }
+            else {
+                lineRasterizer.rasterize(line);
+            }
         }
     }
 

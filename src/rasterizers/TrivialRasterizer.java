@@ -8,7 +8,7 @@ import java.awt.*;
 public class TrivialRasterizer implements Rasterizer {
 
     private Color defaultColor;
-    private Raster raster;
+    private final Raster raster;
 
     public TrivialRasterizer(Raster raster, Color defaultColor) {
         this.raster = raster;

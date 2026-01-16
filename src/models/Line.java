@@ -5,7 +5,7 @@ import java.awt.*;
 public class Line {
     private Point p1, p2;
     private Color color;
-    private boolean dotted = false;
+    private boolean dotted;
 
     public Line(Point p1, Point p2, Color color) {
         this.p1 = p1;

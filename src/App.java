@@ -2,6 +2,7 @@ import models.Line;
 import models.LineCanvas;
 import models.Point;
 import rasterizers.CanvasRasterizer;
+import rasterizers.DottedRasterizer;
 import rasterizers.Rasterizer;
 import rasterizers.TrivialRasterizer;
 import rasters.Raster;
@@ -20,12 +21,14 @@ public class App {
     private final JPanel panel;
     private final Raster raster;
     private Rasterizer rasterizer;
+    private Rasterizer dottedRasterizer;
     private MouseAdapter mouseAdapter;
     private KeyAdapter keyAdapter;
     private Point pHelp1;
     private LineCanvas lineCanvas;
     private CanvasRasterizer canvasRasterizer;
     private boolean dottedMode = false;
+    private int currentSpacing = 3;
 
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> new App(800, 600).start());
@@ -76,6 +79,7 @@ public class App {
         panel.requestFocusInWindow();
 
         rasterizer = new TrivialRasterizer(raster, Color.CYAN);
+        dottedRasterizer = new DottedRasterizer(raster, Color.CYAN);
 
         createAdapters();
         panel.addMouseListener(mouseAdapter);
@@ -83,9 +87,8 @@ public class App {
         panel.addKeyListener(keyAdapter);
 
         lineCanvas = new LineCanvas();
-        canvasRasterizer = new CanvasRasterizer(rasterizer, rasterizer);
+        canvasRasterizer = new CanvasRasterizer(rasterizer, dottedRasterizer);
     }
-
 
     private void createAdapters() {
         mouseAdapter = new MouseAdapter() {
@@ -96,7 +99,7 @@ public class App {
             public void mouseReleased(MouseEvent e) {
                 Point pHelp2 = new Point(e.getX(), e.getY());
 
-                Line line = new Line(pHelp1, pHelp2, Color.GREEN);
+                Line line = new Line(pHelp1, pHelp2, dottedMode);
 
                 raster.clear();
 
@@ -110,12 +113,16 @@ public class App {
             public void mouseDragged(MouseEvent e) {
                 Point pHelp2 = new Point(e.getX(), e.getY());
 
-                Line line = new Line(pHelp1, pHelp2, Color.GREEN);
+                Line line = new Line(pHelp1, pHelp2, dottedMode);
 
                 raster.clear();
 
                 canvasRasterizer.rasterize(lineCanvas);
-                rasterizer.rasterize(line);
+                if (dottedMode) {
+                    dottedRasterizer.rasterize(line);
+                } else {
+                    rasterizer.rasterize(line);
+                }
 
                 panel.repaint();
             }
@@ -127,6 +134,13 @@ public class App {
                 if (e.getKeyCode() == KeyEvent.VK_CONTROL) {
                     dottedMode = true;
                 }
+                if (e.getKeyCode() == KeyEvent.VK_C) {
+                    raster.clear();
+
+                    lineCanvas = new LineCanvas();
+
+                    panel.repaint();
+                }
             }
 
             @Override
@@ -137,5 +151,4 @@ public class App {
             }
         };
     }
-
 }
