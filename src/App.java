@@ -28,7 +28,7 @@ public class App {
     private LineCanvas lineCanvas;
     private CanvasRasterizer canvasRasterizer;
     private boolean dottedMode = false;
-    private int currentSpacing = 3;
+    private boolean straightMode = false;
 
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> new App(800, 600).start());
@@ -99,7 +99,7 @@ public class App {
             public void mouseReleased(MouseEvent e) {
                 Point pHelp2 = new Point(e.getX(), e.getY());
 
-                Line line = new Line(pHelp1, pHelp2, dottedMode);
+                Line line = new Line(pHelp1, pHelp2, dottedMode, straightMode);
 
                 raster.clear();
 
@@ -113,7 +113,7 @@ public class App {
             public void mouseDragged(MouseEvent e) {
                 Point pHelp2 = new Point(e.getX(), e.getY());
 
-                Line line = new Line(pHelp1, pHelp2, dottedMode);
+                Line line = new Line(pHelp1, pHelp2, dottedMode, straightMode);
 
                 raster.clear();
 
@@ -141,12 +141,18 @@ public class App {
 
                     panel.repaint();
                 }
+                if (e.getKeyCode() == KeyEvent.VK_SHIFT) {
+                    straightMode = true;
+                }
             }
 
             @Override
             public void keyReleased(KeyEvent e) {
                 if (e.getKeyCode() == KeyEvent.VK_CONTROL) {
                     dottedMode = false;
+                }
+                if (e.getKeyCode() == KeyEvent.VK_SHIFT) {
+                    straightMode = false;
                 }
             }
         };

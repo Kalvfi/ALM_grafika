@@ -6,6 +6,7 @@ public class Line {
     private Point p1, p2;
     private Color color;
     private boolean dotted;
+    private boolean straight;
 
     public Line(Point p1, Point p2, Color color) {
         this.p1 = p1;
@@ -13,10 +14,11 @@ public class Line {
         this.color = color;
     }
 
-    public Line(Point p1, Point p2, boolean dotted) {
+    public Line(Point p1, Point p2, boolean dotted, boolean straight) {
         this.p1 = p1;
         this.p2 = p2;
         this.dotted = dotted;
+        this.straight = straight;
     }
 
     public Point getP1() {
@@ -45,5 +47,9 @@ public class Line {
 
     public boolean isDotted() {
         return dotted;
+    }
+
+    public boolean isStraight() {
+        return straight;
     }
 }

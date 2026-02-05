@@ -17,7 +17,7 @@ public class DottedRasterizer implements Rasterizer {
 
     @Override
     public void setColor(Color color) {
-        this.defaultColor = color;
+        defaultColor = color;
     }
 
     @Override
@@ -26,6 +26,14 @@ public class DottedRasterizer implements Rasterizer {
         int y1 = line.getP1().getY();
         int x2 = line.getP2().getX();
         int y2 = line.getP2().getY();
+
+        if (line.isStraight()) {
+            if (Math.abs(x2 - x1) > Math.abs(y2 - y1)) {
+                y2 = y1;
+            } else {
+                x2 = x1;
+            }
+        }
 
         if (x1 == x2) {
             int min = Math.min(y1, y2);

@@ -27,6 +27,14 @@ public class TrivialRasterizer implements Rasterizer {
         int x2 = line.getP2().getX();
         int y2 = line.getP2().getY();
 
+        if (line.isStraight()) {
+            if (Math.abs(x2 - x1) > Math.abs(y2 - y1)) {
+                y2 = y1;
+            } else {
+                x2 = x1;
+            }
+        }
+
         if (x1 == x2) {
             int min = Math.min(y1, y2);
             int max = Math.max(y1, y2);
