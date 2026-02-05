@@ -28,10 +28,19 @@ public class TrivialRasterizer implements Rasterizer {
         int y2 = line.getP2().getY();
 
         if (line.isStraight()) {
-            if (Math.abs(x2 - x1) > Math.abs(y2 - y1)) {
+            int dx = x2 - x1;
+            int dy = y2 - y1;
+            int absDx = Math.abs(dx);
+            int absDy = Math.abs(dy);
+
+            if (absDx > 2 * absDy) {
                 y2 = y1;
-            } else {
+            } else if (absDy > 2 * absDx) {
                 x2 = x1;
+            } else {
+                int avg = (absDx + absDy) / 2;
+                x2 = x1 + (int) Math.signum(dx) * avg;
+                y2 = y1 + (int) Math.signum(dy) * avg;
             }
         }
 
