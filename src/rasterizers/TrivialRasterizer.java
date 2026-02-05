@@ -8,7 +8,7 @@ import java.awt.*;
 public class TrivialRasterizer implements Rasterizer {
 
     private Color defaultColor;
-    private Raster raster;
+    private final Raster raster;
 
     public TrivialRasterizer(Raster raster, Color defaultColor) {
         this.raster = raster;
@@ -26,6 +26,14 @@ public class TrivialRasterizer implements Rasterizer {
         int y1 = line.getP1().getY();
         int x2 = line.getP2().getX();
         int y2 = line.getP2().getY();
+
+        if (line.isStraight()) {
+            if (Math.abs(x2 - x1) > Math.abs(y2 - y1)) {
+                y2 = y1;
+            } else {
+                x2 = x1;
+            }
+        }
 
         if (x1 == x2) {
             int min = Math.min(y1, y2);

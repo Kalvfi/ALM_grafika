@@ -2,11 +2,16 @@ import models.Line;
 import models.Point;
 import rasterizers.Rasterizer;
 import rasterizers.TrivialRasterizer;
+import models.LineCanvas;
+import rasterizers.CanvasRasterizer;
+import rasterizers.DottedRasterizer;
 import rasters.Raster;
 import rasters.RasterBufferedImage;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.io.Serial;
@@ -16,8 +21,14 @@ public class App {
     private final JPanel panel;
     private final Raster raster;
     private Rasterizer rasterizer;
+    private Rasterizer dottedRasterizer;
     private MouseAdapter mouseAdapter;
+    private KeyAdapter keyAdapter;
     private Point pHelp1;
+    private LineCanvas lineCanvas;
+    private CanvasRasterizer canvasRasterizer;
+    private boolean dottedMode = false;
+    private boolean straightMode = false;
 
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> new App(800, 600).start());
@@ -68,10 +79,15 @@ public class App {
         panel.requestFocusInWindow();
 
         rasterizer = new TrivialRasterizer(raster, Color.CYAN);
+        dottedRasterizer = new DottedRasterizer(raster, Color.CYAN);
 
         createAdapters();
         panel.addMouseListener(mouseAdapter);
         panel.addMouseMotionListener(mouseAdapter);
+        panel.addKeyListener(keyAdapter);
+
+        lineCanvas = new LineCanvas();
+        canvasRasterizer = new CanvasRasterizer(rasterizer, dottedRasterizer);
     }
 
     private void createAdapters() {
@@ -83,19 +99,62 @@ public class App {
             public void mouseReleased(MouseEvent e) {
                 Point pHelp2 = new Point(e.getX(), e.getY());
 
-                Line line = new Line(pHelp1, pHelp2, Color.GREEN);
+                Line line = new Line(pHelp1, pHelp2, dottedMode, straightMode);
 
-                rasterizer.rasterize(line);
+                raster.clear();
+
+                lineCanvas.addLine(line);
+                canvasRasterizer.rasterize(lineCanvas);
 
                 panel.repaint();
             }
 
             @Override
             public void mouseDragged(MouseEvent e) {
-                super.mouseDragged(e);
+                Point pHelp2 = new Point(e.getX(), e.getY());
+
+                Line line = new Line(pHelp1, pHelp2, dottedMode, straightMode);
+
+                raster.clear();
+
+                canvasRasterizer.rasterize(lineCanvas);
+                if (dottedMode) {
+                    dottedRasterizer.rasterize(line);
+                } else {
+                    rasterizer.rasterize(line);
+                }
+
+                panel.repaint();
+            }
+        };
+
+        keyAdapter = new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                if (e.getKeyCode() == KeyEvent.VK_CONTROL) {
+                    dottedMode = true;
+                }
+                if (e.getKeyCode() == KeyEvent.VK_C) {
+                    raster.clear();
+
+                    lineCanvas = new LineCanvas();
+
+                    panel.repaint();
+                }
+                if (e.getKeyCode() == KeyEvent.VK_SHIFT) {
+                    straightMode = true;
+                }
+            }
+
+            @Override
+            public void keyReleased(KeyEvent e) {
+                if (e.getKeyCode() == KeyEvent.VK_CONTROL) {
+                    dottedMode = false;
+                }
+                if (e.getKeyCode() == KeyEvent.VK_SHIFT) {
+                    straightMode = false;
+                }
             }
         };
     }
-
-
 }
