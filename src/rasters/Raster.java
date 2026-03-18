@@ -1,7 +1,6 @@
 package rasters;
 
 import java.awt.*;
-import java.awt.image.BufferedImage;
 
 public interface Raster {
 
@@ -55,10 +54,6 @@ public interface Raster {
      */
     void setPixel(int x, int y, int color);
 
-    Graphics getGraphics();
-
-    void repaint(Graphics graphics);
-
-    BufferedImage getImg();
+    void repaint(Graphics g);
 
 }

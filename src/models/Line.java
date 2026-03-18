@@ -1,55 +1,38 @@
 package models;
 
 import java.awt.*;
+import java.util.Arrays;
+import java.util.List;
 
-public class Line {
+public class Line extends Shape {
     private Point p1, p2;
-    private Color color;
-    private boolean dotted;
-    private boolean straight;
 
-    public Line(Point p1, Point p2, Color color) {
+    public Line(Point p1, Point p2, Color color, int thickness, LineStyle style) {
+        super(color, thickness, style);
         this.p1 = p1;
         this.p2 = p2;
-        this.color = color;
-    }
-
-    public Line(Point p1, Point p2, boolean dotted, boolean straight) {
-        this.p1 = p1;
-        this.p2 = p2;
-        this.dotted = dotted;
-        this.straight = straight;
     }
 
     public Point getP1() {
         return p1;
     }
-
-    public void setP1(Point p1) {
-        this.p1 = p1;
-    }
-
     public Point getP2() {
         return p2;
     }
 
-    public void setP2(Point p2) {
-        this.p2 = p2;
+    @Override
+    public void translate(int dx, int dy) {
+        p1.setX(p1.getX() + dx); p1.setY(p1.getY() + dy);
+        p2.setX(p2.getX() + dx); p2.setY(p2.getY() + dy);
     }
 
-    public Color getColor() {
-        return color;
+    @Override
+    public double getDistance(Point p) {
+        return pointToSegmentDistance(p.getX(),p.getY(),p1.getX(),p1.getY(),p2.getX(),p2.getY());
     }
 
-    public void setColor(Color color) {
-        this.color = color;
-    }
-
-    public boolean isDotted() {
-        return dotted;
-    }
-
-    public boolean isStraight() {
-        return straight;
+    @Override
+    public List<Point> getControlPoints() {
+        return Arrays.asList(p1,p2);
     }
 }
